@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030307;
+  --color-foreground: #f8fafc;
+  
+  --color-accent-indigo: #6366f1;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-pink: #ec4899;
+  --color-accent-cyan: #06b6d4;
+
+  --font-sans: 'Outfit', 'Inter', var(--font-geist-sans), sans-serif;
+
+  --animate-fluid-blob-1: fluid-blob-1 25s ease-in-out infinite;
+  --animate-fluid-blob-2: fluid-blob-2 30s ease-in-out infinite;
+  --animate-fluid-blob-3: fluid-blob-3 20s ease-in-out infinite;
+  --animate-pulse-slow: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fluid-blob-1 {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.95);
+    }
+  }
+  @keyframes fluid-blob-2 {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+      transform: translate(-40px, 40px) scale(1.15);
+    }
+  }
+  @keyframes fluid-blob-3 {
+    0%, 100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    40% {
+      transform: translate(40px, -20px) scale(1.1);
+    }
+  }
+}
+
+:root {
+  --background: #030307;
+  --foreground: #f8fafc;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+              inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-glow {
+  box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.15),
+              inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #f8fafc 30%, #a5b4fc 70%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-indigo {
+  filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.4));
+}
+
+.glow-violet {
+  filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.4));
+}
+
+.glow-pink {
+  filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.4));
+}
